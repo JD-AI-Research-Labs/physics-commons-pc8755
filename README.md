@@ -21,6 +21,13 @@ We prove the centred convergence if, off a closed set of prime ends of harmonic 
 
 The arithmetic wall mean need not describe the uncentred limit. For a pulse every six wall sites it is $1/3$, whereas the [effective height](exact.md) is approximately $0.452444$. For every bounded diagonal profile, limiting [local window frequencies](windows.md) determine that height. A [single continuous function](continuous.md) of the word gives the trace by averaging. Using windows of radius $s$ costs $O(1/s)$ in this rule. For two stationary laws coupled with disagreement probability $\epsilon$ at a site, the effective heights differ by at most $C\epsilon(1+|\log\epsilon|)$. Where changes have zero limiting density the trace equals the weak limit of the heights by [the flat-window result](flat-windows.md).
 
+**Prescribed and free vertices.** These diagonal results extend to [mixed end data](mixed-input.md) with one or two steps between successive prescribed heights. This permits interior pins as well as exposed walls obtained by deleting unmarked outer vertices under the conditions in [the four-side result](mixed-final.md). The window rule uses both marks and values. With a fixed pattern of marks the strict comparison holds for ordered data.
+
+For **every periodic mixed word** the height follows from [two finite determinants and a branch rule](phase.md). For instance, fixing the repeating word $(0,1,0,1)$ at every vertex gives $3/4$. Leaving the first 1 of each period free gives
+$$
+     1-\frac2\pi\arctan\big(2(\sqrt2-1)\big)\simeq 0.559564.
+$$
+
 **What is open.** We do not exclude a random $H$ for arbitrary approximations of general domains, or for general oscillatory profiles at other values of $\Delta$. The tests used here have compact support in the domain, as specified in [the decomposition](split.md).
 
 ## Proof and reproduction
@@ -48,6 +55,9 @@ The arithmetic wall mean need not describe the uncentred limit. For a pulse ever
 16. [Polynomial bounds](polynomial.md) and [a rank-one comparison](rank.md) quantify the influence of the exterior on a common segment. [Localized tests](packet.md) give an estimate independent of the total width, using occupation statistics at several positive times.
 17. [Window averages](windows.md) give a rule for every wall with limiting local statistics. A [dyadic series](continuous.md) yields a continuous function, quantitative stability and strict comparison under ordered stationary couplings.
 
-All limiting arguments are analytic. The optional [row](check_rows.py) and [diagonal](check_diagonal.py) checks use the Python standard library. The [pulse diagnostic](check_pulses.py), [cofactor checks](check_jensen.py) and [frequency checks](check_packet.py) use NumPy. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
+18. [Transfer with pins](mixed-input.md), [mixed end estimates](mixed.md) and [the mixed trace proof](mixed-final.md) give the extension to prescribed and free vertices. [The window rule](mixed-rule.md) determines the trace in this setting.
+19. [An alternating end](checker.md) gives the first pinned example. [The periodic formula](phase.md) gives the general evaluation, including the integer part of the height.
+
+All limiting arguments are analytic. The optional [row](check_rows.py) and [diagonal](check_diagonal.py) checks use the Python standard library. The [pulse diagnostic](check_pulses.py), [cofactor checks](check_jensen.py), [frequency checks](check_packet.py), [mixed signs](check_mixed.py) and [periodic values](check_phase.py) use NumPy. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
 
 Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents performed the research, derivation, writing and checks. [Licensing](LICENSE.md) covers the original text, results and code.

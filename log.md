@@ -121,3 +121,18 @@ python3 -W error check_packet.py
 ~~~
 
 This gives **136 frequency checks passed**, covering every $1\le k<n$ at $2\le n\le17$. In particular the check forms the reflected extension directly and tests the coefficient of the skew-symmetric observable, both conjugations of the cosine test and the time factors. The proofs of the uniform estimates do not rely on this diagnostic.
+
+## 27 December 2026 · A prescribed subset of the end sites
+
+A diagonal cut can run through vertices whose heights are prescribed individually and vertices that are summed over. We asked whether its fluctuations still have a deterministic trace, and how to compute the trace in the absence of reflection symmetry. For gaps of one and two, the transfer uses single columns and two-step cells of both parities. The sign estimate now needs to charge negative terms to nearby directed links. With this estimate, finite-window comparisons and the two-insertion calculation still apply. The period problem can then be reduced to the phase of a determinant, with strict comparison fixing its branch.
+
+The full review covered the decomposition and conditioning at flowers, the sector and midpoint conventions, all deletion and insertion signs, the comparison of the two lateral weights, the four cuts and all length parities. We checked the distinction between boundary deletions and interior pins, the window averaging argument and the strict comparison at fixed marks. For the period calculation we checked invertibility at both critical frequencies, the projection on finite cylinders, the signs of the endpoint determinants and the lift from a phase to an absolute height. The repeat review of the complete argument, its stated scope and all seven scripts found no unresolved issue. The general domain problem stays open.
+
+With NumPy, in addition to the earlier checks, run
+
+~~~sh
+python3 -W error check_mixed.py
+python3 -W error check_phase.py
+~~~
+
+The mixed check tested 11,069 decorated occupation patterns at widths 4 through 12 for one transfer sign. The largest tested absolute ratio in the two-step bound was about 1.41260, below $\sqrt2$. For seven periodic inputs we compared phase tracking with the central half of strips of widths 128 and 512. The largest absolute discrepancy at width 512 was below 0.003. The first two phase values were 0.75 and 0.559563642 to the displayed precision. These checks test the signs and normalizations. They do not prove the uniform estimates or the absence of zeros on a continuous frequency interval.
