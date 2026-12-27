@@ -136,3 +136,22 @@ python3 -W error check_phase.py
 ~~~
 
 The mixed check tested 11,069 decorated occupation patterns at widths 4 through 12 for one transfer sign. The largest tested absolute ratio in the two-step bound was about 1.41260, below $\sqrt2$. For seven periodic inputs we compared phase tracking with the central half of strips of widths 128 and 512. The largest absolute discrepancy at width 512 was below 0.003. The first two phase values were 0.75 and 0.559563642 to the displayed precision. These checks test the signs and normalizations. They do not prove the uniform estimates or the absence of zeros on a continuous frequency interval.
+
+## 27 December 2026 · Openings on a diagonal wall
+
+A cut from one side of a nonconvex polygon to another can have fluctuating heights along part of its length. Deterministic bounded end estimates alone do not control this case. We used the planar network on the far side of the cut as a single exterior vector. Its doubled partition sum controls a first graph bound. An analytic determinant identity for the currents and a bound on products around cycles improve that estimate to compactness.
+
+For the local comparison it was important to use separate upward and downward modifications and thin out the set of sites before adding the logarithms of ratios. The cost of the exterior is then sublinear in the width even with growing comparison levels. To pass to local ratios of either sign we first recover probabilities for increasing constraints, then keep a common finite neighborhood boundary while resumming its interior. In the last step a smooth test with sufficiently fast Fourier decay allows us to use the moment argument only on the genuinely prescribed segment.
+
+The additional inputs are the annular crossing estimate of [Averous et al., Proposition 3.5](https://arxiv.org/pdf/2610.07454#page=15) and the spin and intermediate-level arguments of [Duminil-Copin, Kozlowski, Lammers and Manolescu, §§14–15](https://arxiv.org/pdf/2603.06268#page=60). We give the disk versions in full because the projection onto the lattice can overlap away from the band.
+
+1. In developing the proof we separated the two one-sided estimates in (Wall5), clarified the fields meeting an artificial cut and used the physical neighborhood comparison for the reverse changes. We also made the interior chart condition explicit for the shortest doubled strips and kept the time in the change of density in the interior.
+2. The complete revised review checked the source boundary conditions, the general decomposition, all previous rectangular results and the polygon extension. In particular we checked the integral representation and both determinant bounds, the orientation of all legs and normalization of the absolute heights, the disk comparison with fixed perimeter signs, height moments, the provisional norm and its removal, the Cauchy correction and cycle estimate, the uniformity of (Wall2) and the passage to area averages. Independent readings confirmed the new arguments. The full pass found no remaining discrepancy for the stated geometry and point in parameter space.
+
+With Python 3.11 run
+
+~~~sh
+python3 -IB check_caps.py
+~~~
+
+For 28 one-cell-deep cap shapes on zero perimeter data we summed physical square weights in integer pairs representing $a+b\sqrt2$. All 52,040 Plücker identities tested, including degenerate ones, held exactly. A second check compared the finite sine sum with (Plate3) at 576 indices, using midpoint quadrature after a change of variable. The largest error was below $2\times10^{-15}$. All earlier scripts also passed. The finite examples test local and algebraic ingredients only.

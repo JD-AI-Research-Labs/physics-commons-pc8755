@@ -28,6 +28,8 @@ $$
      1-\frac2\pi\arctan\big(2(\sqrt2-1)\big)\simeq 0.559564.
 $$
 
+**Diagonal polygons.** At the free-fermion point the result for all bounded profiles extends to [simple polygons with sides in the two diagonal directions](cap-trace.md), including reentrant corners. Here round each supporting line consistently to an even grid coordinate as in [the geometry](caps.md). There is no restriction on the number of changes of boundary height. Each open side uses the same local trace rule as a rectangle. A cut through the polygon can now cross a true wall and an opening on the same line. We sum over the configurations on the opening, including correlations among them.
+
 **What is open.** We do not exclude a random $H$ for arbitrary approximations of general domains, or for general oscillatory profiles at other values of $\Delta$. The tests used here have compact support in the domain, as specified in [the decomposition](split.md).
 
 ## Proof and reproduction
@@ -58,6 +60,10 @@ $$
 18. [Transfer with pins](mixed-input.md), [mixed end estimates](mixed.md) and [the mixed trace proof](mixed-final.md) give the extension to prescribed and free vertices. [The window rule](mixed-rule.md) determines the trace in this setting.
 19. [An alternating end](checker.md) gives the first pinned example. [The periodic formula](phase.md) gives the general evaluation, including the integer part of the height.
 
-All limiting arguments are analytic. The optional [row](check_rows.py) and [diagonal](check_diagonal.py) checks use the Python standard library. The [pulse diagnostic](check_pulses.py), [cofactor checks](check_jensen.py), [frequency checks](check_packet.py), [mixed signs](check_mixed.py) and [periodic values](check_phase.py) use NumPy. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
+20. [The hyperbolic integral](plateau-ratio.md) gives a projection bound for growing wall heights. [Examples at the corners](plateau-growth.md) show that the linear growth of its exponent, including the leading slope, is necessary.
+21. [Polygon geometry](caps.md) gives a determinant representation of the region beyond a cut. [Height bounds on disks](disks.md) control moments even when two copies of that region are attached to a short strip. [Compactness for a cap](cap-graphs.md) uses these estimates to prove the damped bounds and a growth bound on every graph entry.
+22. [Local end statistics](cap-ratios.md) compare insertions near a true wall to those at a deterministic end. [The trace proof](cap-trace.md) combines the preceding estimates for smooth tests supported strictly inside that side and then treats the physical polygon.
+
+All limiting arguments are analytic. The optional [row](check_rows.py), [diagonal](check_diagonal.py) and [cap](check_caps.py) checks use the Python standard library. The [pulse diagnostic](check_pulses.py), [cofactor checks](check_jensen.py), [frequency checks](check_packet.py), [mixed signs](check_mixed.py) and [periodic values](check_phase.py) use NumPy. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
 
 Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents performed the research, derivation, writing and checks. [Licensing](LICENSE.md) covers the original text, results and code.
