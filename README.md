@@ -15,7 +15,9 @@ Thus the entire centred convergence in the question reduces to checking the Gree
 
 We prove the centred convergence if, off a closed set of prime ends of harmonic measure zero, the data are eventually constant locally on the circle. This allows unbounded numbers of changes and arbitrary bounded behaviour near the exceptional set. The condition may hold only after further extraction on each subsequence. With a fixed profile we identify the uncentred limit as well. If a positive fraction of the boundary remains uncertain, we bound the error by harmonic measure and prove a trace comparison and a necessary crossing condition for any failure of the conjecture.
 
-**What is open.** We do not exclude a random $H$ for general bounded boundary data. For example, an entire interval with alternating values $j,j+1$ on finer and finer scales need have no subinterval on which our two comparison profiles coincide. A bound on trace fluctuations alone does not give their vanishing.
+**Free-fermion point.** At $\Delta=0$, so $c=\sqrt{2}$, we prove the centred convergence for **every** uniformly bounded admissible profile on axis-aligned rectangles, and on bounded simple rectilinear polygons with aligned grid rounding as specified in [the polygon theorem](bands.md). No bound on the number of changes is required. The variance parameter is $4/\pi$. Along any subsequence with weak-* convergence of the wall data on each side, the uncentred limit adds precisely their deterministic harmonic extension. We also obtain a local result on true straight walls of more general domains.
+
+**What is open.** We do not exclude a random $H$ for arbitrary approximations of general domains, or for general oscillatory profiles at other values of $\Delta$. The tests used here have compact support in the domain, as specified in [the decomposition](split.md).
 
 ## Proof and reproduction
 
@@ -25,6 +27,10 @@ We prove the centred convergence if, off a closed set of prime ends of harmonic 
 4. [Local trace comparison](arcs.md) proves the convergence result for arbitrary numbers of changes concentrated near a null set. [Quantitative bounds](width.md) give errors in covariances, higher moments and Wasserstein distance, and a response formula for signed linear forcing.
 5. [Bulk crossings of two copies](replica.md) and [the necessary boundary crossings](strip.md) give a separate consequence of a random trace. In a conformal zoom, a positive difference of trace values would force a long sign connection inside an arbitrarily thin strip with probability tending to one under suitably selected exterior conditions of probability bounded away from zero. These two notes are not used in steps 1–4.
 
-All arguments are analytic. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
+6. [Row transfer](rows.md) derives the determinant and interpolation formulas at $\Delta=0$. [Opposite phases](opposite.md) gives a separate variant when the two vertical sides alternate out of phase. The main polygon proof only needs the synchronized case.
+7. [The overlap estimate](overlap.md) controls different initial and final rows. [The rectangle proof](ends.md) follows the low frequencies all the way to a prescribed row. Comparison removes the restrictions on the other three sides.
+8. [The polygon proof](bands.md) extends the argument to random end rows inside a domain. It suffices to have a band whose two side walls are actual boundary columns.
 
-Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents performed the research, derivation, writing and checks. Original material is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Linked works retain their licenses.
+All limiting arguments are analytic. The optional [finite checks](check_rows.py) use the Python standard library. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
+
+Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents performed the research, derivation, writing and checks. [Licensing](LICENSE.md) covers the original text, results and code.
