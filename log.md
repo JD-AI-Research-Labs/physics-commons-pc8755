@@ -105,3 +105,19 @@ python3 -W error check_jensen.py
 ~~~
 
 This independently tests the cofactor signs, the local difference formula and the frequency supports for every word with zero lateral levels at $2\le n\le7$. The two output counts are 614 words and 1646 admissible increases. This is a check of the finite identities. The limiting statements use the proofs.
+
+## 27 December 2026 · Recovering a diagonal trace from arbitrary window laws
+
+We next asked what information about a bounded wall suffices for its effective height. The first step was a polynomial estimate for one interval move. Keeping the two Vandermonde factors through the differentiated Cauchy kernel gives the result even for consecutive jumps near corners. The rank-one change of the exterior has the same useful signs as the pair of cofactors, with reversal across the cuts. A low-degree test controls these differences for macroscopic intervals.
+
+For intervals much shorter than the width, the crucial point was to replace the test by a bounded combination of physical density measurements at times on the scale of the window. Alternating the two kinds of row suppresses the reflected term. Inversion in the squared distance to the middle frequency gives the remaining matching, to any fixed polynomial order. The resulting block estimate gives uniform control on average even when the exterior varies. A triangular refinement then yields a single continuous function of the two-sided word.
+
+A full review checked the several-step determinant expansion, signs of the rank change, polynomial losses with displacement, the localized spectral test at both kinds of rows and the kernels near the extreme frequencies. It also checked the ground-state and pin comparisons, the order of the width and window limits, the dyadic averaging identity, parity choices and the two forms of stability. Separate readings confirmed the arguments. We removed an obsolete preliminary choice of reference in the packet argument and checked the complete version again without finding a remaining error.
+
+For a finite check of the spectral identities use NumPy and run
+
+~~~sh
+python3 -W error check_packet.py
+~~~
+
+This gives **136 frequency checks passed**, covering every $1\le k<n$ at $2\le n\le17$. In particular the check forms the reflected extension directly and tests the coefficient of the skew-symmetric observable, both conjugations of the cosine test and the time factors. The proofs of the uniform estimates do not rely on this diagnostic.
