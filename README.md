@@ -17,6 +17,8 @@ We prove the centred convergence if, off a closed set of prime ends of harmonic 
 
 **Free-fermion point.** At $\Delta=0$, so $c=\sqrt{2}$, we prove the centred convergence for **every** uniformly bounded admissible profile on axis-aligned rectangles, and on bounded simple rectilinear polygons with aligned grid rounding as specified in [the polygon theorem](bands.md). No bound on the number of changes is required. The variance parameter is $4/\pi$. Along any subsequence with weak-* convergence of the wall data on each side, the uncentred limit adds precisely their deterministic harmonic extension. We also obtain a local result on true straight walls of more general domains.
 
+**Diagonal walls.** Still at $\Delta=0$, consider rectangles rotated by $45^\circ$ with zero lateral heights. We prove centred convergence under a [uniform singular value condition](criterion.md) on the other two walls. This includes arbitrary placements of height-two pulses on an otherwise zero end, separated by at least six steps in the list of wall sites. More generally, local window frequencies determine the effective trace under the condition. The arithmetic wall mean can fail to give the correct uncentred limit. For a pulse every six wall sites it is $1/3$, whereas the [effective height](exact.md) is approximately $0.452444$.
+
 **What is open.** We do not exclude a random $H$ for arbitrary approximations of general domains, or for general oscillatory profiles at other values of $\Delta$. The tests used here have compact support in the domain, as specified in [the decomposition](split.md).
 
 ## Proof and reproduction
@@ -31,6 +33,9 @@ We prove the centred convergence if, off a closed set of prime ends of harmonic 
 7. [The overlap estimate](overlap.md) controls different initial and final rows. [The rectangle proof](ends.md) follows the low frequencies all the way to a prescribed row. Comparison removes the restrictions on the other three sides.
 8. [The polygon proof](bands.md) extends the argument to random end rows inside a domain. It suffices to have a band whose two side walls are actual boundary columns.
 
-All limiting arguments are analytic. The optional [finite checks](check_rows.py) use the Python standard library. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
+9. [Diagonal transfer](diagonal.md), [periodic interpolation](period.md) and [boundary modes](diagonal-modes.md) cover reflection-symmetric increments. [Separated changes](defect.md) and [current estimates](currents.md) allow a positive density of irregular modifications.
+10. [The general angle criterion](criterion.md) and [a local formula](local.md) describe the trace under uniform invertibility. The [pulse example](pulse.md), [exact formula](exact.md) and [explicit gap of six](six.md) illustrate the difference from an arithmetic average.
+
+All limiting arguments are analytic. The optional [row](check_rows.py) and [diagonal](check_diagonal.py) checks use the Python standard library. The [pulse diagnostic](check_pulses.py) uses NumPy. The [research record](log.md) lists the inputs, checks and limitations. The proofs are offered for expert review.
 
 Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents performed the research, derivation, writing and checks. [Licensing](LICENSE.md) covers the original text, results and code.

@@ -35,3 +35,41 @@ checked interpolation identities 11260 max residual 3.3e-13
 For widths 2 through 6 the script evaluates physical square weights directly, checks the single-step determinants, and compares height means and covariance matrices at two interior rows of six-step rectangles against the finite transfer kernel for both phases. It uses exact rational arithmetic after removing a common factor from the opposite-phase steps. The additional eigenvector and interpolation checks are floating-point diagnostics with tolerance $10^{-10}$. The latter include widths through 8. The proofs of the asymptotic statements are analytic.
 
 In the assembled version we clarified the fixed side offsets in the intermediate statement and the scope of the moment checks. A complete repeat review checked the source model, admissibility and cut convention, both spectral bases and interpolation formulas, the overlap argument including the two reflection signs, limits at time zero, parity at corners, uniform moment bounds for random rows, identification of the trace and the restriction to aligned polygons. The finite checks reproduced the displayed output. The code checks first and second moments for the indicated row cases. It is not a test of a limiting law. No outstanding issue was found in the final review within the stated scope.
+
+## Diagonal rectangles at the free-fermion point, 27 December 2026
+
+The axis-aligned strip argument does not provide a strip at a diagonal wall. We considered $45^\circ$ rectangles with two zero sides and two oscillating end profiles, with the reflection and fixed-period assumptions of [the diagonal theorem](diagonal.md). The profiles may differ and may have zero increments. In this class the *uncentered* limit has zero Dirichlet trace. No assertion for general diagonal data is intended.
+
+The new argument uses particle counts on zigzags. Boundary reweighting brackets the true measure by two transfers with exact reflection signs. A periodic extension reduces the leading evaluation problem to finite frequency blocks. A sign-variation argument proves their invertibility, including at the band edge. The limiting one-mode matrices then identify the trace by the mean and variance of low spatial frequencies.
+
+Two Codex readers checked the transfer orientation, endpoint factors, free choices at equal heights, variation with zero entries, reflection block dimensions, critical coefficient, trace cancellation and both sides of the comparison. After allowing different end profiles and zero increments, a repeat review found no remaining issue. The following independent floating-point diagnostic compares the mean and variance of three modes in the transfer formula with direct sums of physical weights in an $8$ by $6$ diagonal rectangle. Both boundary signs and two end-profile pairs are used. The tolerance is $10^{-8}$. This check concerns finite volumes.
+
+```text
+python3 -IB check_diagonal.py
+sign -1 configurations 49 three modes OK
+sign -1 configurations 609 three modes OK
+sign 1 configurations 49 three modes OK
+sign 1 configurations 609 three modes OK
+```
+
+## Separated changes and the diagonal trace, 27 December 2026
+
+We asked whether the periodic conclusion survives a positive density of irregular changes and whether the arithmetic wall average still gives the trace. The finite end matrices allow a local determinant comparison and an estimate for Fourier multipliers compressed to separated blocks. The limiting graphs then have an invariant range for cosine multiplication. This gives vanishing wall variance, and a trace comparison identifies the two boundary signs. A second argument using analytic functions on an annulus replaces the separation hypothesis by a uniform lower singular value criterion. The criterion is not assumed to hold for all bounded data.
+
+On a flat diagonal wall with a periodic train of isolated pulses we obtained an explicit non-arithmetic trace. We first computed its leading dilute term by isolated column replacement. The exact value follows by folding the matrix at the middle frequencies and computing a sine and cosine transform on the limiting interval. The discrepancy concerns noncentered limits. Both the axis-aligned and diagonal examples have the centered Dirichlet limit.
+
+Independent Codex readers checked the new arguments. A repeat review covered the two modification signs, local height extension near a corner, antiperiodic Fejér estimate, singular value and trace comparisons, weak graph invariance, the two circle identities and Laurent pairing, folded kernel with nonintegral final period, normalization of the inverse and the sine coefficients in (D17)–(D22). No outstanding error was identified within this scope. These additional arguments are analytic. The earlier finite check concerns the underlying transfer.
+
+The [local formula](local.md) expresses the effective height as the local average of a corrected boundary value under the same singular value criterion. The [six-site estimate](six.md) makes that criterion explicit for irregular positive pulses with gaps of at least six wall sites and verifies the exact periodic formula from period six onwards. A fresh audit checked strong convergence of the projections and inverses at a bulk site, the translation and sign of the commutator term, the factor from pairing two sites, Fourier signs and aliasing, convexity and endpoint errors in the sine estimate, the finite matrix compression and reinsertion of the two possible corner changes. The additional steps were independently checked by separate Codex readers. No outstanding issue was found on the repeat pass.
+
+As a separate check, [check_pulses.py](check_pulses.py) forms the leading rows and one trailing row of the full observation matrix with the changed columns. It uses both signs and $W=2104$, without reducing to the small update matrix. Run with Python 3.11 and NumPy.
+
+~~~text
+python3 -IB check_pulses.py
+period, wall mean, limit, finite plus, finite minus
+6 0.333333 0.452444 0.452485 0.451531
+9 0.222222 0.310400 0.310615 0.309415
+16 0.125000 0.177501 0.177955 0.176504
+~~~
+
+The last two columns test the finite expression for the first mode in (D13). The tolerance of 0.002 is a diagnostic at this width, not an asserted convergence rate. A final review checked the source question, the hypotheses in the summary, the determinant and comparison arguments through (D28), both diagnostic normalizations and the stated limitations. No remaining issue was found. The diagonal statements do not resolve the general bounded-boundary question.
