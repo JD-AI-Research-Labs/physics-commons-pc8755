@@ -89,3 +89,19 @@ To handle the intermediate level we studied the effect of one allowed increase o
 For that case we displaced the jumps of a comparison plateau to macroscopic separations where a Cauchy determinant suffices. Finite repairs give a subexponential cost for an arbitrary interval change. The same comparison on flat windows controls a second replacement after the first. This establishes determinism on sets of zero change density even if several levels coexist there. The final clipping argument works for each end separately.
 
 We checked the two neighboring particle sectors, the signs in the two linear systems, the kernel tail and harmonic small-value estimate, the sequential choice of the raised sites and the localization of strictness. Further checks covered both reflections in the stepped-plateau estimate, admissibility and the shift direction in the two comparisons, the two-replacement signs, the placement of the scalar operator on the right, weak density bounds and the sequence of corner changes. Independent internal readings and a complete review after clarification of the commutator step found no remaining discrepancy. The limit proofs are analytic. The optional finite checks concern the underlying transfer and pulse example.
+
+## 27 December 2026 · Bounded diagonal data on four sides
+
+The remaining restriction in the three-level argument was strict comparison for general walls. We revisited a change of one column without reducing to alternating rises and drops. For the upper tail of the product of the two relevant amplitudes we used the nearest-neighbor difference multiplied by the first sine, with an additional spectral multiplier chosen to make the physical operator local up to a commutator. Its contributions between adjacent pairs have a fixed sign. For the lower tail the two vectors have separated spectral supports. A stretched exponential version of the plateau estimate lets a smoothed sampling formula transfer the logarithmic mean inequality on the circle back to the sites.
+
+For the induction on the height range we needed locality even where the exterior is free to visit all levels. The extra induction in [bounded §3](bounded.md) reduces either the local range or its distance from the global minimum. Applying it on each of the four sides allows the three other sides to be replaced, including when a single lattice layer must be cut away.
+
+The complete check covered the two transfer sectors for a single change, minor signs, restricted intermediate heights, the Cauchy determinant with shrinking relative spacing, reflection of the difference operator, positivity in both directions, the sampling exponents and the exceptional-set count. We checked the dependency of each induction step, the two corners, the trace squeeze and all possible parity cuts against the interaction comparison. Separate internal readings gave the same conclusions. We corrected the label of the interval estimate and repeated the review without further findings.
+
+For a finite diagnostic run the following with NumPy available.
+
+~~~sh
+python3 -W error check_jensen.py
+~~~
+
+This independently tests the cofactor signs, the local difference formula and the frequency supports for every word with zero lateral levels at $2\le n\le7$. The two output counts are 614 words and 1646 admissible increases. This is a check of the finite identities. The limiting statements use the proofs.
