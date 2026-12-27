@@ -155,3 +155,14 @@ python3 -IB check_caps.py
 ~~~
 
 For 28 one-cell-deep cap shapes on zero perimeter data we summed physical square weights in integer pairs representing $a+b\sqrt2$. All 52,040 Plücker identities tested, including degenerate ones, held exactly. A second check compared the finite sine sum with (Plate3) at 576 indices, using midpoint quadrature after a change of variable. The largest error was below $2\times10^{-15}$. All earlier scripts also passed. The finite examples test local and algebraic ingredients only.
+
+## 27 December 2026 · Individual straight sides
+
+We first removed the common parity convention by making a separate comparison polygon for each tested side. Then we asked whether the rest of the boundary has to be polygonal at all. The new ingredient is an order comparison inside a random arch reaching the true boundary on both sides of the test. For a comparison sample with raised exterior data we can give both end connections probability close to one. The path joining them through the interior still has positive probability after conditioning on the low central patch where we test the trace.
+
+Besides [Averous et al., §§3–4](https://arxiv.org/abs/2610.07454), we used [Köhler-Schindler and Tassion, Theorem 2](https://arxiv.org/pdf/2011.04618#page=19). This form of the crossing theorem permits three ordered measures with symmetric stochastic domination. We checked the distinction between occupation of a path by both endpoint heights and a bond event, and between approximation in total variation and the exact comparison provided by adding the two extremal atoms.
+
+1. The proof was refined to use finite auxiliary boxes in the wire comparisons and to separate the interior observation patch from the first layer revealed along the arch. We specified how the centers in the zigzag cut transfer a connection to an ordinary axial wall and the extra two units of height required there.
+2. We repeated the complete review, including the general decomposition, the rectangle transfer, the whole-cap proof and the new local argument. In particular we checked the overlapping comparison domains at both corner parities, arbitrary marked cells, the scale transfer via residues, coupling the gradients, conditioning at staircase changes, regeneration in the two smaller domains, the order at exposed sites and the successive limits for positive interior tests. Independent reviews and the full revised pass found no remaining issue. The unrestricted approximation question remains open.
+
+Run **python3 -IB check_integer.py** as an additional small test. We obtained 63 mixed caps and 197,568 exact Plücker identities including degenerate ones. The other eight scripts were rerun successfully. The probabilistic comparison is a separate analytic argument.
